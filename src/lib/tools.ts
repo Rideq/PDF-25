@@ -6,6 +6,7 @@ import {
   IconPhoto,
   IconFileTypePdf,
   IconFileZip,
+  IconFileTypeDocx,
 } from '@tabler/icons-react';
 import type { TablerIcon } from '@tabler/icons-react';
 
@@ -59,6 +60,14 @@ export const TOOLS: ToolMeta[] = [
     name: 'Immagini in PDF',
     description: 'Crea un PDF da una o più immagini',
     icon: IconFileTypePdf,
+    category: 'Converti',
+  },
+  {
+    slug: 'pdf-in-word',
+    name: 'PDF in Word',
+    description:
+      'Estrae il testo in un documento Word editabile (con OCR per le pagine scansionate)',
+    icon: IconFileTypeDocx,
     category: 'Converti',
   },
   {
