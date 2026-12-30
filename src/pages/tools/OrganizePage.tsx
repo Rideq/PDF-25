@@ -4,7 +4,7 @@ import { FileDropzone } from '../../components/FileDropzone';
 import { PageGrid } from '../../components/PageGrid';
 import { usePdfPageItems, type PageItem } from '../../lib/pageItems';
 import { buildPdfFromPageItems } from '../../lib/tools/organize';
-import { saveBlob } from '../../lib/download';
+import { savePdfBytes } from '../../lib/download';
 
 /** PDF24's "Organizza": drag in one or more PDFs, every page from every file
  * lands in one workspace you can reorder, rotate and delete pages from, then
@@ -41,7 +41,7 @@ export function OrganizePage() {
     setWorking(true);
     try {
       const bytes = await buildPdfFromPageItems(files, items);
-      saveBlob(new Blob([bytes], { type: 'application/pdf' }), 'organizzato.pdf');
+      savePdfBytes(bytes, 'organizzato.pdf');
     } finally {
       setWorking(false);
     }

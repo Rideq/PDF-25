@@ -7,13 +7,13 @@ import {
   IconFileTypePdf,
   IconFileZip,
 } from '@tabler/icons-react';
-import type { ComponentType } from 'react';
+import type { TablerIcon } from '@tabler/icons-react';
 
 export interface ToolMeta {
   slug: string;
   name: string;
   description: string;
-  icon: ComponentType<{ size?: number; stroke?: number }>;
+  icon: TablerIcon;
   category: 'Organizza' | 'Converti' | 'Ottimizza';
 }
 

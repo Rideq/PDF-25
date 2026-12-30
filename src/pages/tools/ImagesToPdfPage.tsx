@@ -13,7 +13,7 @@ import {
 import { IconX } from '@tabler/icons-react';
 import { FileDropzone } from '../../components/FileDropzone';
 import { imagesToPdf } from '../../lib/tools/imagesToPdf';
-import { saveBlob } from '../../lib/download';
+import { savePdfBytes } from '../../lib/download';
 
 export function ImagesToPdfPage() {
   const [files, setFiles] = useState<File[]>([]);
@@ -50,7 +50,7 @@ export function ImagesToPdfPage() {
     setWorking(true);
     try {
       const bytes = await imagesToPdf(files);
-      saveBlob(new Blob([bytes], { type: 'application/pdf' }), 'immagini.pdf');
+      savePdfBytes(bytes, 'immagini.pdf');
     } finally {
       setWorking(false);
     }

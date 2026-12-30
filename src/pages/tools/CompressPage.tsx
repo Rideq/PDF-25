@@ -13,7 +13,7 @@ import {
 import { IconInfoCircle } from '@tabler/icons-react';
 import { FileDropzone } from '../../components/FileDropzone';
 import { COMPRESS_LEVELS, compressPdf } from '../../lib/tools/compress';
-import { saveBlob, withoutExtension } from '../../lib/download';
+import { savePdfBytes, withoutExtension } from '../../lib/download';
 
 function formatSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
@@ -39,7 +39,7 @@ export function CompressPage() {
       const bytes = await compressPdf(file, level);
       setResultSize(bytes.length);
       const name = `${withoutExtension(file.name)}-compresso.pdf`;
-      saveBlob(new Blob([bytes], { type: 'application/pdf' }), name);
+      savePdfBytes(bytes, name);
     } finally {
       setWorking(false);
     }

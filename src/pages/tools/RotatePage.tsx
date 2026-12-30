@@ -4,7 +4,7 @@ import { FileDropzone } from '../../components/FileDropzone';
 import { PageGrid } from '../../components/PageGrid';
 import { usePdfPageItems, type PageItem } from '../../lib/pageItems';
 import { buildPdfFromPageItems } from '../../lib/tools/organize';
-import { saveBlob, withoutExtension } from '../../lib/download';
+import { savePdfBytes, withoutExtension } from '../../lib/download';
 
 export function RotatePage() {
   const [files, setFiles] = useState<File[]>([]);
@@ -35,7 +35,7 @@ export function RotatePage() {
     try {
       const bytes = await buildPdfFromPageItems(files, items);
       const name = files[0] ? `${withoutExtension(files[0].name)}-ruotato.pdf` : 'ruotato.pdf';
-      saveBlob(new Blob([bytes], { type: 'application/pdf' }), name);
+      savePdfBytes(bytes, name);
     } finally {
       setWorking(false);
     }

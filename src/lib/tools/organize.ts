@@ -16,6 +16,7 @@ export async function buildPdfFromPageItems(files: File[], items: PageItem[]): P
   for (const item of items) {
     const srcDoc = srcDocs[item.fileIndex]!;
     const [copiedPage] = await outDoc.copyPages(srcDoc, [item.pageIndex]);
+    if (!copiedPage) continue;
     if (item.rotation !== 0) {
       const current = copiedPage.getRotation().angle;
       copiedPage.setRotation(degrees(current + item.rotation));

@@ -5,7 +5,7 @@ import { FileDropzone } from '../../components/FileDropzone';
 import { PageGrid } from '../../components/PageGrid';
 import { usePdfPageItems } from '../../lib/pageItems';
 import { extractPages, splitIntoSingles } from '../../lib/tools/split';
-import { saveBlob, withoutExtension } from '../../lib/download';
+import { saveBlob, savePdfBytes, withoutExtension } from '../../lib/download';
 
 export function SplitPage() {
   const [files, setFiles] = useState<File[]>([]);
@@ -38,7 +38,7 @@ export function SplitPage() {
     try {
       const bytes = await extractPages(files[0], selectedPageIndexes());
       const name = `${withoutExtension(files[0].name)}-estratto.pdf`;
-      saveBlob(new Blob([bytes], { type: 'application/pdf' }), name);
+      savePdfBytes(bytes, name);
     } finally {
       setWorking(false);
     }

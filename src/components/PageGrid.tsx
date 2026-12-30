@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActionIcon, Badge, Checkbox, Paper, SimpleGrid, Text } from '@mantine/core';
+import { ActionIcon, Checkbox, Group, Paper, SimpleGrid, Text } from '@mantine/core';
 import { IconRotate, IconRotateClockwise, IconX } from '@tabler/icons-react';
 import type { PageItem } from '../lib/pageItems';
 
@@ -98,7 +98,7 @@ export function PageGrid({
             {fileLabels ? `${fileLabels[item.fileIndex]} — p.${item.pageIndex + 1}` : index + 1}
           </Text>
           {allowRotate && (
-            <Badge.Group style={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
+            <Group justify="center" gap={4} mt={4}>
               <ActionIcon
                 size="sm"
                 variant="light"
@@ -115,7 +115,7 @@ export function PageGrid({
               >
                 <IconRotateClockwise size={14} />
               </ActionIcon>
-            </Badge.Group>
+            </Group>
           )}
         </Paper>
       ))}
